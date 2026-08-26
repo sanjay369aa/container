@@ -1,0 +1,7 @@
+{
+  "name": "Container-Based Virtualization Platform",
+  "description": "Operating System Resource Management Simulator featuring container lifecycle management, resource isolation, performance analysis, and OS cgroups/namespaces visualization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

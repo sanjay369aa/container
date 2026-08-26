@@ -1,0 +1,79 @@
+{
+  "$schema": "https://firebase.google.com/docs/firestore/blueprint.schema.json",
+  "version": "1.0",
+  "collections": {
+    "users": {
+      "description": "User profiles",
+      "rules": "request.auth != null && request.auth.uid == userId",
+      "fields": {
+        "uid": { "type": "string", "description": "User ID" },
+        "email": { "type": "string", "description": "User email" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoURL": { "type": "string", "description": "User profile avatar" },
+        "createdAt": { "type": "timestamp", "description": "Creation timestamp" }
+      }
+    },
+    "saved_benchmarks": {
+      "description": "Saved performance benchmark reports",
+      "rules": "request.auth != null && (resource == null || resource.data.userId == request.auth.uid)",
+      "fields": {
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "timestamp": { "type": "string", "description": "Benchmark run timestamp" },
+        "avgStartupTime": { "type": "number", "description": "Average startup latency" },
+        "resourceIsolationStatus": { "type": "string", "description": "Isolation status" },
+        "performanceOverhead": { "type": "number", "description": "Virtualization overhead %" },
+        "overheadLevel": { "type": "string", "description": "Overhead level classification" },
+        "results": { "type": "array", "description": "Detailed container workload metrics" },
+        "createdAt": { "type": "timestamp", "description": "Save timestamp" }
+      }
+    },
+    "container_logs": {
+      "description": "Container execution and state change audit logs",
+      "rules": "request.auth != null && (resource == null || resource.data.userId == request.auth.uid)",
+      "fields": {
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "containerId": { "type": "string", "description": "Target container ID" },
+        "containerName": { "type": "string", "description": "Target container name" },
+        "action": { "type": "string", "description": "Action performed" },
+        "message": { "type": "string", "description": "Log message description" },
+        "timestamp": { "type": "string", "description": "Log time string" },
+        "createdAt": { "type": "timestamp", "description": "Creation time" }
+      }
+    },
+    "ai_conversations": {
+      "description": "Gemini AI OS & Container multi-turn chat sessions",
+      "rules": "request.auth != null && (resource == null || resource.data.userId == request.auth.uid)",
+      "fields": {
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "model": { "type": "string", "description": "Gemini model used" },
+        "title": { "type": "string", "description": "Conversation topic title" },
+        "messages": { "type": "array", "description": "History of messages" },
+        "updatedAt": { "type": "timestamp", "description": "Last updated" }
+      }
+    },
+    "generated_media": {
+      "description": "User generated or edited diagrams, visualizations, and Veo video animations",
+      "rules": "request.auth != null && (resource == null || resource.data.userId == request.auth.uid)",
+      "fields": {
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "type": { "type": "string", "description": "Media type (image | video)" },
+        "prompt": { "type": "string", "description": "Prompt used for generation" },
+        "aspectRatio": { "type": "string", "description": "Aspect ratio (16:9, 9:16, 1:1)" },
+        "mediaData": { "type": "string", "description": "Base64 or URL of generated media" },
+        "mimeType": { "type": "string", "description": "MIME type (image/png, video/mp4)" },
+        "createdAt": { "type": "timestamp", "description": "Generation timestamp" }
+      }
+    },
+    "os_research_notes": {
+      "description": "Google Search grounded research queries and technical summaries",
+      "rules": "request.auth != null && (resource == null || resource.data.userId == request.auth.uid)",
+      "fields": {
+        "userId": { "type": "string", "description": "Owner user ID" },
+        "query": { "type": "string", "description": "Search query" },
+        "summary": { "type": "string", "description": "AI synthesized response" },
+        "sources": { "type": "array", "description": "Grounding citations and URLs" },
+        "createdAt": { "type": "timestamp", "description": "Save timestamp" }
+      }
+    }
+  }
+}

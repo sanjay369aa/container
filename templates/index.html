@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Container-Based Virtualization Platform</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="background-grid"></div>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-icon"><i class="fa-solid fa-cubes"></i></div>
+      <div>
+        <h1 class="header-title">Container-Based Virtualization Platform</h1>
+        <p class="header-subtitle">Operating System Resource Management Simulator</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="online-pill">
+        <span class="pulse-dot"></span> System Online
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Top Statistics Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">TOTAL CONTAINERS</div>
+        <div class="stat-value" id="stat-total">5</div>
+        <div class="stat-sub">Fixed simulated fleet</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">RUNNING</div>
+        <div class="stat-value text-emerald" id="stat-running">0</div>
+        <div class="stat-sub">Active OS namespaces</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">STOPPED</div>
+        <div class="stat-value text-rose" id="stat-stopped">5</div>
+        <div class="stat-sub">Released cgroups</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">AVG STARTUP</div>
+        <div class="stat-value text-cyan" id="stat-avg-startup">0.43 sec</div>
+        <div class="stat-sub">Sub-second initialization</div>
+      </div>
+    </section>
+
+    <!-- Global Lifecycle Controls -->
+    <section class="action-bar">
+      <div>
+        <h2>Container Deployment &amp; Management</h2>
+        <p class="section-sub">Manage container lifecycle and resource allocation</p>
+      </div>
+      <div class="action-buttons">
+        <button id="btn-start-all" class="btn btn-primary"><i class="fa-solid fa-play"></i> START ALL</button>
+        <button id="btn-stop-all" class="btn btn-danger"><i class="fa-solid fa-stop"></i> STOP ALL</button>
+      </div>
+    </section>
+
+    <!-- Five Container Cards -->
+    <section class="containers-grid" id="containers-container">
+      <!-- Injected via script.js -->
+    </section>
+
+    <!-- Resource Monitoring -->
+    <section class="glass-panel monitoring-section">
+      <div class="section-header">
+        <h2>Resource Monitoring</h2>
+        <span class="isolation-badge"><i class="fa-solid fa-shield-halved"></i> Resource Isolation: ENABLED</span>
+      </div>
+      <div class="monitoring-grid">
+        <div class="monitor-card">
+          <div class="monitor-header">
+            <span>AVERAGE CPU UTILIZATION</span>
+            <strong id="avg-cpu-text">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill cpu-fill" id="avg-cpu-bar" style="width: 0%"></div></div>
+        </div>
+        <div class="monitor-card">
+          <div class="monitor-header">
+            <span>TOTAL MEMORY USAGE</span>
+            <strong id="total-mem-text">0 MB</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill mem-fill" id="total-mem-bar" style="width: 0%"></div></div>
+        </div>
+        <div class="monitor-card">
+          <div class="monitor-header">
+            <span>I/O ACTIVITY</span>
+            <strong id="avg-io-text">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill io-fill" id="avg-io-bar" style="width: 0%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Analysis -->
+    <section class="glass-panel perf-section">
+      <div class="section-header">
+        <div>
+          <h2>Performance Analysis</h2>
+          <p class="section-sub">Container startup and virtualization overhead</p>
+        </div>
+        <button id="btn-run-perf" class="btn btn-accent"><i class="fa-solid fa-bolt"></i> RUN PERFORMANCE TEST</button>
+      </div>
+      <div class="perf-grid">
+        <div class="perf-results" id="perf-results-list">
+          <p class="text-muted">Click "Run Performance Test" to benchmark container launch times.</p>
+        </div>
+        <div class="overhead-card">
+          <h3>Virtualization Overhead</h3>
+          <div class="overhead-stats">
+            <div><span>Host Baseline:</span> <strong>20%</strong></div>
+            <div><span>Container Workload:</span> <strong id="perf-load-text">32%</strong></div>
+            <div><span>Overhead:</span> <strong class="text-cyan" id="perf-overhead-text">12% (Low)</strong></div>
+          </div>
+          <p class="overhead-note">Containers share the host Linux kernel directly, resulting in ~10x less overhead than traditional hardware hypervisors.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activity Log -->
+    <section class="glass-panel log-section">
+      <div class="section-header">
+        <h2>Activity Log</h2>
+        <button id="btn-clear-log" class="btn btn-sm btn-outline"><i class="fa-solid fa-trash-can"></i> CLEAR LOG</button>
+      </div>
+      <div class="log-list" id="activity-log-list">
+        <!-- Injected via script.js -->
+      </div>
+    </section>
+
+    <!-- Operating System Concepts -->
+    <section class="os-concepts-section">
+      <h2>Operating System Concepts</h2>
+      <div class="concepts-grid">
+        <div class="concept-card">
+          <div class="concept-icon"><i class="fa-solid fa-microchip"></i></div>
+          <h3>CPU Management</h3>
+          <p>Containers can be assigned CPU limits to prevent one workload from consuming all available processing resources.</p>
+        </div>
+        <div class="concept-card">
+          <div class="concept-icon"><i class="fa-solid fa-memory"></i></div>
+          <h3>Memory Management</h3>
+          <p>Memory limits can restrict the amount of memory available to individual containers, enforced via cgroups.</p>
+        </div>
+        <div class="concept-card">
+          <div class="concept-icon"><i class="fa-solid fa-lock"></i></div>
+          <h3>Process Isolation</h3>
+          <p>Containers isolate application processes while sharing the host operating-system kernel via PID &amp; mount namespaces.</p>
+        </div>
+        <div class="concept-card">
+          <div class="concept-icon"><i class="fa-solid fa-sliders"></i></div>
+          <h3>Resource Allocation</h3>
+          <p>Resources can be distributed according to workload requirements, guaranteeing minimum shares and maximum caps.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Explanation Panel -->
+    <section class="tech-section">
+      <h2>Container Technologies</h2>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>DOCKER</h3>
+          <span class="tech-badge">Engine</span>
+          <p>Lightweight container engine used for packaging, building, and deploying applications with standardized OCI images.</p>
+        </div>
+        <div class="tech-card">
+          <h3>LXC</h3>
+          <span class="tech-badge">OS Virtualization</span>
+          <p>Linux Containers provide operating-system-level virtualization with full init systems and fine-grained resource control.</p>
+        </div>
+        <div class="tech-card">
+          <h3>KUBERNETES</h3>
+          <span class="tech-badge">Orchestration</span>
+          <p>Container orchestration platform used for automated deployment, scaling, scheduling, and self-healing across nodes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="glass-panel arch-section">
+      <h2>Platform Architecture Diagram</h2>
+      <div class="arch-flow">
+        <div class="arch-node">USER</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-node">WEB BROWSER</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-node">WEB APPLICATION</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-node">CONTAINER SIMULATION ENGINE</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-node">RESOURCE MANAGEMENT (cgroups &amp; namespaces)</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-five-containers">
+          <div class="arch-c-box">CPU Intensive</div>
+          <div class="arch-c-box">Memory Intensive</div>
+          <div class="arch-c-box">I/O Intensive</div>
+          <div class="arch-c-box">Mixed Load</div>
+          <div class="arch-c-box">Idle</div>
+        </div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-node">MONITORING &amp; PERFORMANCE ANALYSIS</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Operating Systems B.Tech Project &bull; Implementation of a Container-Based Virtualization Platform</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
